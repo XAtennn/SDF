@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a dorm | MSU Dorm Finder</title>
+<meta name="description" content="Search and filter dorms near Mahasarakham University by budget, area, room type and facilities. Sample data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23FFC72C%27/%3E%3Cpath d=%27M7 15l9-7 9 7v9H7z%27 fill=%27none%27 stroke=%27%23212327%27 stroke-width=%272.5%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="find">
+<div id="site-header"></div>
+<main id="main">
+<section class="page-title"><div class="container">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Find Dorm</span></nav>
+<h1>Find a dorm</h1>
+<div class="field" style="max-width:720px"><label for="q" class="visually-hidden">Search by dorm name or area</label>
+<input id="q" type="search" form="filter-form" placeholder="Search by dorm name or area" autocomplete="off"></div>
+</div></section>
+<div class="container find-layout">
+<details class="filters-wrap" id="filters-wrap" open>
+<summary><span>Filters</span><span class="toggle-hint small muted">Tap to open or close</span></summary>
+<form class="filters" id="filter-form" novalidate>
+<fieldset><legend>Budget per month</legend>
+<div class="opt"><input type="radio" id="b-all" name="budget" value="all"><label for="b-all">Any budget</label></div><div class="opt"><input type="radio" id="b-low" name="budget" value="low"><label for="b-low">Up to 3,500</label><span class="n" data-count="budget:low"></span></div><div class="opt"><input type="radio" id="b-mid" name="budget" value="mid"><label for="b-mid">3,500–5,000</label><span class="n" data-count="budget:mid"></span></div><div class="opt"><input type="radio" id="b-high" name="budget" value="high"><label for="b-high">Over 5,000</label><span class="n" data-count="budget:high"></span></div>
+</fieldset>
+<fieldset><legend>Area</legend>
+<div class="opt"><input type="checkbox" id="area-khamriang" name="area" value="Khamriang"><label for="area-khamriang">Khamriang</label><span class="n" data-count="area:Khamriang"></span></div><div class="opt"><input type="checkbox" id="area-front-of-university" name="area" value="Front of university"><label for="area-front-of-university">Front of university</label><span class="n" data-count="area:Front of university"></span></div><div class="opt"><input type="checkbox" id="area-tha-khon-yang" name="area" value="Tha Khon Yang"><label for="area-tha-khon-yang">Tha Khon Yang</label><span class="n" data-count="area:Tha Khon Yang"></span></div><div class="opt"><input type="checkbox" id="area-city-center" name="area" value="City center"><label for="area-city-center">City center</label><span class="n" data-count="area:City center"></span></div>
+</fieldset>
+<fieldset><legend>Room type</legend>
+<div class="opt"><input type="radio" id="r-any" name="room" value="any"><label for="r-any">Any type</label></div><div class="opt"><input type="radio" id="r-air" name="room" value="air"><label for="r-air">Air-con</label><span class="n" data-count="room:air"></span></div><div class="opt"><input type="radio" id="r-fan" name="room" value="fan"><label for="r-fan">Fan</label><span class="n" data-count="room:fan"></span></div>
+</fieldset>
+<fieldset><legend>Facilities</legend>
+<div class="opt"><input type="checkbox" id="fac-wifi" name="fac" value="wifi"><label for="fac-wifi">Wi-Fi</label></div><div class="opt"><input type="checkbox" id="fac-parking" name="fac" value="parking"><label for="fac-parking">Parking</label></div><div class="opt"><input type="checkbox" id="fac-cctv" name="fac" value="cctv"><label for="fac-cctv">Security / CCTV</label></div><div class="opt"><input type="checkbox" id="fac-heater" name="fac" value="heater"><label for="fac-heater">Water heater</label></div><div class="opt"><input type="checkbox" id="fac-fridge" name="fac" value="fridge"><label for="fac-fridge">Fridge</label></div><div class="opt"><input type="checkbox" id="fac-laundry" name="fac" value="laundry"><label for="fac-laundry">Laundry</label></div>
+</fieldset>
+<fieldset><legend>Pets</legend>
+<div class="opt"><input type="checkbox" id="pets" name="pets" value="1"><label for="pets">Pets allowed</label></div>
+</fieldset>
+<button class="btn btn-primary block" type="submit" id="show-btn">Show dorms</button>
+<a href="#" id="clear-all" class="small" style="text-align:center;font-weight:600">Clear all filters</a>
+</form>
+</details>
+<div>
+<div class="toolbar"><div>
+<h2 id="results-heading" tabindex="-1"><span id="count">Loading dorms</span></h2>
+<div class="active-filters" id="active" aria-label="Active filters"></div></div>
+<div class="field" style="min-width:220px"><label for="sort">Sort by</label>
+<select id="sort" form="filter-form"><option value="price">Price, low to high</option><option value="price-desc">Price, high to low</option><option value="distance">Distance to gate</option></select></div></div>
+<div class="results list" id="results"></div>
+<p class="small muted" style="margin-top:20px">Showing sample data. Always confirm prices and availability with the dorm.</p>
+</div>
+</div>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare dorms | MSU Dorm Finder</title>
+<meta name="description" content="Compare up to three dorms side by side: cost, facilities, rules, distance and safety. Sample data.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23FFC72C%27/%3E%3Cpath d=%27M7 15l9-7 9 7v9H7z%27 fill=%27none%27 stroke=%27%23212327%27 stroke-width=%272.5%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body data-page="compare">
+<div id="site-header"></div>
+<main id="main">
+<section class="page-title"><div class="container">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true">/</span><a href="find-dorm.html">Find Dorm</a><span aria-hidden="true">/</span><span aria-current="page">Compare</span></nav>
+<div class="section-head row" style="margin:0"><div class="stack" style="--s:12px"><h1>Compare dorms</h1>
+<p class="lead">The same details for every dorm. Highlighted cells show the lowest cost or the nearest distance.</p></div>
+<div class="actions" id="compare-tools" style="align-items:center" hidden>
+<label class="switch"><input type="checkbox" id="diff-only" checked> Show differences only</label>
+<a class="btn btn-secondary" id="line-share" href="#" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> Share on LINE</a>
+<a href="#" id="clear-compare" style="font-weight:600">Clear all</a></div></div>
+</div></section>
+<section class="section"><div class="container stack" style="--s:24px">
+<div id="compare-root"></div>
+<div class="share-card" id="share-wrap" hidden><span class="badge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><div class="grow"><h2 style="font-size:1.125rem">Share this comparison with a parent</h2><p class="muted small">They see the same costs and details, with no account needed.</p></div>
+<div class="linkbox" id="share-link"></div><button class="btn btn-dark" type="button" id="copy-link"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Copy link</button><p class="small" id="copy-state" role="status" style="flex-basis:100%"></p></div>
+<p class="small muted">Sample data for design review. Always confirm prices, availability and rules with each dorm before you decide.</p>
+</div></section>
+</main>
+<div id="site-footer"></div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
